@@ -3,7 +3,7 @@
 import type { BoardDeparture } from "@/lib/openboards";
 import { useEffect, useState } from "react";
 
-const ROWS = 8;
+const ROWS = 15;
 
 function formatTime(iso: string) {
   return new Date(iso).toLocaleTimeString("de-DE", {
