@@ -1,3 +1,5 @@
+import type { DeparturesResponse } from "@/lib/openboards";
+
 const URL =
   "https://apis.deutschebahn.com/db-api-marketplace/apis/open-boards/v1/departures";
 
@@ -43,16 +45,16 @@ export async function GET(
     );
   }
 
-  const data = await res.json();
+  const data: DeparturesResponse = await res.json();
 
-  const names = new Map<string, string>(
-    (data.stopPlaces ?? []).map((s: any) => [
+  const names = new Map<string, string | undefined>(
+    (data.stopPlaces ?? []).map((s) => [
       s.evaNumber,
       s.localizedNames?.[0]?.name,
     ]),
   );
 
-  const departures = (data.departures ?? []).map((d: any) => {
+  const departures = (data.departures ?? []).map((d) => {
     const planned = new Date(d.timeSchedule);
     const actual = new Date(d.time);
     const destEva =
@@ -64,8 +66,9 @@ export async function GET(
       line:
         d.transport?.line?.name ??
         `${d.transport?.category} ${d.transport?.journeyNumber}`,
-      destination: names.get(destEva) ?? destEva,
+      destination: (destEva && names.get(destEva)) ?? destEva,
       planned: d.timeSchedule,
+      actual: d.time,
       delayMin: Math.round((actual.getTime() - planned.getTime()) / 60_000),
       platform: d.platform?.name,
       platformChanged: d.platform?.name !== d.platformSchedule?.name,
