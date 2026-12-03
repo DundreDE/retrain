@@ -29,7 +29,7 @@ export async function GET(
       stopPlaceOrStation: { evaNumbers: [eva] },
       timeWindow: {
         timeStart: now.toISOString(),
-        timeEnd: new Date(now.getTime() + 60 * 60_000).toISOString(),
+        timeEnd: new Date(now.getTime() + 2 * 60 * 60_000).toISOString(),
       },
       languages: ["deu"],
       maxViaStops: 3,

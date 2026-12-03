@@ -1,9 +1,5 @@
-import Board from "./components/Board";
+import { redirect } from "next/navigation";
 
 export default function Home() {
-  return (
-    <main className="min-h-screen bg-blue-950 text-yellow-300">
-      <Board eva="8000105" />
-    </main>
-  );
+  redirect("/station/8000105");
 }
