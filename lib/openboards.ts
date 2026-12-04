@@ -5,9 +5,10 @@ export type StopPlace = {
 
 export type Departure = {
   departureId: string;
+  journeyId: string;
   time: string;
   timeSchedule: string;
-  cancelled: boolean;
+  cancelled?: boolean;
   platform?: { name: string };
   platformSchedule?: { name: string };
   transport?: {

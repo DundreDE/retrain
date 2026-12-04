@@ -56,7 +56,7 @@ export async function GET(
     const nameOf = (e?: string) => (e ? (names.get(e) ?? e) : undefined);
 
     return {
-      id: d.departureId,
+      id: `${d.journeyId}-${d.timeSchedule}`,
       line:
         d.transport?.line?.name ??
         `${d.transport?.category} ${d.transport?.journeyNumber}`,
