@@ -25,7 +25,7 @@ export async function GET(
         timeEnd: new Date(now.getTime() + 2 * 60 * 60_000).toISOString(),
       },
       languages: ["deu"],
-      maxViaStops: 3,
+      maxViaStops: 30,
       sortBy: "TIME",
     }),
     next: { revalidate: 30 },
@@ -66,7 +66,7 @@ export async function GET(
       delayMin: Math.round((actual.getTime() - planned.getTime()) / 60_000),
       platform: d.platform?.name,
       platformChanged: d.platform?.name !== d.platformSchedule?.name,
-      cancelled: d.cancelled,
+      cancelled: d.cancelled ?? false,
       origin: nameOf(d.journeyInfo?.origin?.evaNumber),
       via: (d.transport?.via ?? []).map((v) => ({
         name: nameOf(v.evaNumber),

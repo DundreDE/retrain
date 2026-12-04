@@ -7,6 +7,8 @@ export default function DepartureDetail({
   d: BoardDeparture;
   onClose: () => void;
 }) {
+  const MAX_VIA = 20;
+  const hidden = d.via.length - MAX_VIA;
   return (
     <div
       className="fixed inset-0 flex items-center justify-center bg-black/70 p-4"
@@ -41,13 +43,32 @@ export default function DepartureDetail({
         </p>
         {d.cancelled && <p className="text-red-400">Cancelled</p>}
         {d.via.length > 0 && (
-          <ul className="mt-2">
-            {d.via.map((v, i) => (
-              <li key={i} className={v.cancelled ? "line-through" : ""}>
+          <ol className="mt-4 border-l-2 border-yellow-300 pl-5">
+            <li className="relative pb-3 font-bold">
+              <span className="absolute -left-[1.6rem] top-1.5 h-2.5 w-2.5 rounded-full bg-yellow-300" />
+              Here
+            </li>
+            {d.via.slice(0, MAX_VIA).map((v, i) => (
+              <li
+                key={i}
+                className={`relative pb-3 ${v.cancelled ? "line-through opacity-60" : ""}`}
+              >
+                <span className="absolute -left-[1.6rem] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-yellow-300 bg-blue-950" />
+
                 {v.name}
               </li>
             ))}
-          </ul>
+            {hidden > 0 && (
+              <li className="relative font-bold">
+                <span className="absolute -left-[1.6rem] top-1.5 h-2.5 rounded-full border-2 border-yellow-300 bg-blue-950" />
+                ... {hidden} more stops
+              </li>
+            )}
+            <li className="relative font-bold">
+              <span className="absolute -left-[1.6rem] top-1.5 h-2.5 rounded-full bg-yellow-300" />
+              {d.destination}
+            </li>
+          </ol>
         )}
       </div>
     </div>
