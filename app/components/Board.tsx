@@ -2,6 +2,7 @@
 
 import type { BoardDeparture } from "@/lib/openboards";
 import { useEffect, useState } from "react";
+import BoardRow from "./BoardRow";
 
 const ROWS = 15;
 
@@ -37,24 +38,12 @@ export default function Board({ eva }: { eva: string }) {
     <div className="mx-auto max-w-3xl p-4 font-mono">
       {error && <p className="text-red-400">No connection to the DB</p>}
       <ul>
-        {departures.slice(0, ROWS).map((d) => (
-          <li
-            key={d.id}
-            className="grid grid-cols-[4rem_6rem_1fr_6rem_4rem] gap-4"
-          >
-            <span>{formatTime(d.actual)}</span>
-            <span>{d.line}</span>
-            <span className="text-left">{d.destination}</span>
-            <span>Pl. {d.platform}</span>
-            <span className="text-right">
-              {d.cancelled
-                ? "train is canceled"
-                : d.delayMin > 0
-                  ? `+${d.delayMin}`
-                  : ""}
-            </span>
-          </li>
-        ))}
+        {[...departures]
+          .sort((a, b) => a.actual.localeCompare(b.actual))
+          .slice(0, ROWS)
+          .map((d, i) => (
+            <BoardRow key={i} d={d} />
+          ))}
       </ul>
     </div>
   );
