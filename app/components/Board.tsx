@@ -3,6 +3,7 @@
 import type { BoardDeparture } from "@/lib/openboards";
 import { useEffect, useState } from "react";
 import BoardRow from "./BoardRow";
+import DepartureDetail from "./DepartureDetail";
 
 const ROWS = 15;
 
@@ -16,6 +17,8 @@ function formatTime(iso: string) {
 export default function Board({ eva }: { eva: string }) {
   const [departures, setDepartures] = useState<BoardDeparture[]>([]);
   const [error, setError] = useState(false);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const selected = departures.find((d) => d.id === selectedId);
 
   useEffect(() => {
     async function load() {
@@ -35,16 +38,22 @@ export default function Board({ eva }: { eva: string }) {
   }, [eva]);
 
   return (
-    <div className="mx-auto max-w-3xl p-4 font-mono">
-      {error && <p className="text-red-400">No connection to the DB</p>}
-      <ul>
-        {[...departures]
-          .sort((a, b) => a.actual.localeCompare(b.actual))
-          .slice(0, ROWS)
-          .map((d, i) => (
-            <BoardRow key={i} d={d} />
-          ))}
-      </ul>
-    </div>
+    <>
+      <div className="mx-auto max-w-3xl p-4 font-mono">
+        {error && <p className="text-red-400">No connection to the DB</p>}
+        <ul>
+          {[...departures]
+            .sort((a, b) => a.actual.localeCompare(b.actual))
+            .slice(0, ROWS)
+            .map((d, i) => (
+              <BoardRow key={i} d={d} onClick={() => setSelectedId(d.id)} />
+            ))}
+        </ul>
+      </div>
+
+      {selected && (
+        <DepartureDetail d={selected} onClose={() => setSelectedId(null)} />
+      )}
+    </>
   );
 }

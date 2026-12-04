@@ -10,13 +10,6 @@ export async function GET(
   const { eva } = await params;
   const now = new Date();
 
-  console.log(
-    "ID:",
-    process.env.DB_CLIENT_ID?.length,
-    "KEY:",
-    process.env.DB_API_KEY?.length,
-  );
-
   const res = await fetch(URL, {
     method: "POST",
     headers: {
@@ -60,6 +53,7 @@ export async function GET(
     const destEva =
       d.journeyInfo?.differingDestination?.evaNumber ??
       d.journeyInfo?.destination?.evaNumber;
+    const nameOf = (e?: string) => (e ? (names.get(e) ?? e) : undefined);
 
     return {
       id: d.departureId,
@@ -73,6 +67,12 @@ export async function GET(
       platform: d.platform?.name,
       platformChanged: d.platform?.name !== d.platformSchedule?.name,
       cancelled: d.cancelled,
+      origin: nameOf(d.journeyInfo?.origin?.evaNumber),
+      via: (d.transport?.via ?? []).map((v) => ({
+        name: nameOf(v.evaNumber),
+        cancelled: v.cancelled ?? false,
+      })),
+      plannedPlatform: d.platformSchedule?.name,
     };
   });
 

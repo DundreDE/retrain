@@ -8,15 +8,25 @@ function formatTime(iso: string) {
   });
 }
 
-export default function BoardRow({ d }: { d: BoardDeparture }) {
+export default function BoardRow({
+  d,
+  onClick,
+}: {
+  d: BoardDeparture;
+  onClick: () => void;
+}) {
   const info = d.cancelled ? "OFF" : d.delayMin > 0 ? `+${d.delayMin}` : "";
 
   return (
-    <div className="flex gap-4">
+    <button
+      type="button"
+      onClick={onClick}
+      className="flex w-full cursor-pointer gap-4 text-left hover: bg-white/10"
+    >
       <FlapText text={formatTime(d.actual)} length={5} />
       <FlapText text={d.line} length={8} />
       <FlapText text={d.destination} length={18} />
       <FlapText text={info} length={5} />
-    </div>
+    </button>
   );
 }

@@ -14,10 +14,12 @@ export type Departure = {
     category?: string;
     journeyNumber?: number;
     line?: { name?: string };
+    via?: { evaNumber: string; cancelled?: boolean; additional?: boolean }[];
   };
   journeyInfo?: {
     destination?: { evaNumber: string };
     differingDestination?: { evaNumber: string };
+    origin?: { evaNumber: string };
   };
 };
 
@@ -36,4 +38,7 @@ export type BoardDeparture = {
   platform?: string;
   platformChanged: boolean;
   cancelled: boolean;
+  origin?: string;
+  via: { name?: string; cancelled: boolean }[];
+  plannedPlatform?: string;
 };
