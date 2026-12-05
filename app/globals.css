@@ -19,6 +19,33 @@
   }
 }
 
+@keyframes flap-top {
+  from {
+    transform: rotateX(0deg);
+  }
+  to {
+    transform: rotateX(-90deg);
+  }
+}
+
+@keyframes flap-bottom {
+  from {
+    transform: rotateX(90deg);
+  }
+  to {
+    transform: rotateX(0deg);
+  }
+}
+
+.flap-top {
+  animation: flap-top calc(var(--step) / 2) ease-in forwards;
+}
+
+.flap-bottom {
+  animation: flap-bottom calc(var(--step) / 2) ease-out calc(var(--step) / 2)
+    both;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
