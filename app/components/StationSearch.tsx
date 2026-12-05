@@ -23,12 +23,12 @@ export default function StationSearch() {
   }, [query]);
 
   return (
-    <div className="mx-auto  max-w-3xl p-4 font-mono">
+    <div className="pt-4 ">
       <input
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Search stations..."
-        className="w-full border border-yellow-300 bg-transparent p-2 text-yellow-300 outline-none placeholder:text-yellow-300/50"
+        className="w-full border border-yellow-300 bg-transparent px-3 py-2  font-mono text-yellow-300 placeholder:text-yellow-300/40 focus:outline-none focus:ring-1 focus:ring-yellow-300"
       />
       <ul>
         {results.map((s) => (

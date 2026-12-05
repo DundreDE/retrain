@@ -39,16 +39,16 @@ export default function Board({ eva }: { eva: string }) {
 
   return (
     <>
-      <div className="mx-auto max-w-3xl p-4 font-mono">
+      <div className="font-mono text-[min(1.25rem,calc((100vw-2rem)/26))] md:text-[min(1.25rem,calc((100vw-rem)/50))]">
         {error && <p className="text-red-400">No connection to the DB</p>}
-        <ul>
+        <div>
           {[...departures]
             .sort((a, b) => a.actual.localeCompare(b.actual))
             .slice(0, ROWS)
             .map((d, i) => (
               <BoardRow key={i} d={d} onClick={() => setSelectedId(d.id)} />
             ))}
-        </ul>
+        </div>
       </div>
 
       {selected && (
